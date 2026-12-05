@@ -1,0 +1,8 @@
+trainer: TRAIN
+repair: REPAIR
+vendor: SELL JUNK
+ah: AUCTION HOUSE
+explore: EXPLORE
+dungeon: DUNGEON ENTRANCE
+flightMaster: FLIGHT MASTER
+explore stop step: EXPLORE - explore Darkcloud Pinnacle

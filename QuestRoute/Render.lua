@@ -298,6 +298,16 @@ local function StepPin(step, p)
     kind = (#(step.items or {}) == 0 and step.services[1] and step.services[1].kind) or nil }
 end
 
+-- What a service step says to do. Every kind is named: anything unnamed used to fall through to
+-- "SELL JUNK", so an explore stop's step said SELL JUNK with half-empty bags (Sam, 5 Dec).
+local SERVICE_WORD = { trainer = "TRAIN", repair = "REPAIR", vendor = "SELL JUNK", ah = "AUCTION HOUSE",
+  explore = "EXPLORE", dungeon = "DUNGEON ENTRANCE" }
+function QR.ServiceStepWord(kind)
+  if SERVICE_WORD[kind] then return SERVICE_WORD[kind] end
+  local word = tostring(kind or ""):gsub("(%l)(%u)", "%1 %2") -- flightMaster: FLIGHT MASTER
+  return string.upper(word)
+end
+
 local function NowRows(rows, s, r, st, verdict, bind, compact)
   local steps, now = r.steps or {}, r.now
   local p = st.player
@@ -406,7 +416,7 @@ local function NowRows(rows, s, r, st, verdict, bind, compact)
       table.remove(rows, n0 + 1) -- (StopRows' own header: the Now row is the header)
     end
     for _, sv in ipairs(now.services or {}) do
-      local word = sv.kind == "trainer" and "TRAIN" or sv.kind == "repair" and "REPAIR" or "SELL JUNK"
+      local word = QR.ServiceStepWord(sv.kind)
       rows[#rows + 1] = { text = "   " .. C(GOLD, word) .. (sv.why and C(GREY, "  - " .. sv.why) or ""), kind = "item", icon = sv.kind }
     end
   else
